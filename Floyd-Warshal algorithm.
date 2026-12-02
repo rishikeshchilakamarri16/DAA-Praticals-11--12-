@@ -1,0 +1,35 @@
+
+# Floyd-Warshall Algorithm
+
+INF = 99999
+
+# Number of vertices
+n = int(input("Enter number of vertices: "))
+
+# Adjacency matrix
+print("Enter the adjacency matrix:")
+print("Enter 99999 if there is no direct edge")
+
+dist = []
+
+for i in range(n):
+    row = list(map(int, input().split()))
+    dist.append(row)
+
+# Floyd-Warshall algorithm
+for k in range(n):
+    for i in range(n):
+        for j in range(n):
+            if dist[i][k] + dist[k][j] < dist[i][j]:
+                dist[i][j] = dist[i][k] + dist[k][j]
+
+# Display shortest distances
+print("\nShortest distance matrix:")
+
+for i in range(n):
+    for j in range(n):
+        if dist[i][j] == INF:
+            print("INF", end=" ")
+        else:
+            print(dist[i][j], end=" ")
+    print()
